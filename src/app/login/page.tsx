@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { supabase } from '@/lib/supabase'  
+import { getSupabaseClient } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 
 export default function LoginPage() {
@@ -12,7 +12,8 @@ export default function LoginPage() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
-    
+    const supabase = getSupabaseClient()
+
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -30,7 +31,8 @@ export default function LoginPage() {
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
-    
+    const supabase = getSupabaseClient()
+
     const { error } = await supabase.auth.signUp({
       email,
       password,
