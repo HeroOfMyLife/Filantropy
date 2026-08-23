@@ -3,10 +3,7 @@ import BrowseControls from "@/components/browse/BrowseControls";
 import OpportunityCard from "@/components/browse/OpportunityCard";
 import { getNearbyOpportunities } from "@/lib/data/opportunities";
 import type { Opportunity, SortBy } from "@/lib/data/types";
-
-// Lagos city-centre approximation — covers Victoria Island, Yaba, Surulere and Lekki
-// (all within the seed data) comfortably at the default 25 km radius.
-const DEFAULT_LOCATION = { city: "Lagos, NG", lat: 6.48, lng: 3.4 };
+import { DEFAULT_LOCATION } from "@/lib/geo";
 
 export default async function BrowsePage({
   searchParams,

@@ -48,6 +48,35 @@ export async function toggleSavedOpportunity(volunteerId: string, opportunityId:
   }
 }
 
+/** For an opportunity detail page: has this volunteer already applied / saved it? Used to
+ *  set the initial button state (Applied vs Apply Now, Saved vs Save) on load. */
+export async function getMyStatusForOpportunity(volunteerId: string, opportunityId: string) {
+  const supabase = getSupabaseClient()
+
+  const [{ data: application, error: appError }, { data: saved, error: savedError }] = await Promise.all([
+    supabase
+      .from('applications')
+      .select('status')
+      .eq('volunteer_id', volunteerId)
+      .eq('opportunity_id', opportunityId)
+      .maybeSingle(),
+    supabase
+      .from('saved_opportunities')
+      .select('opportunity_id')
+      .eq('volunteer_id', volunteerId)
+      .eq('opportunity_id', opportunityId)
+      .maybeSingle(),
+  ])
+
+  if (appError) throw appError
+  if (savedError) throw savedError
+
+  return {
+    applicationStatus: (application?.status ?? null) as Application['status'] | null,
+    isSaved: Boolean(saved),
+  }
+}
+
 export async function getSavedOpportunities(volunteerId: string) {
   const supabase = getSupabaseClient()
   const { data, error } = await supabase

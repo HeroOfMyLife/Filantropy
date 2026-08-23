@@ -1,4 +1,5 @@
 import { getSupabaseClient } from '@/lib/supabase'
+import { haversineKm } from '@/lib/geo'
 import type { BrowseFilters, Opportunity } from './types'
 
 interface NearbyOpportunityRow {
@@ -67,12 +68,17 @@ export async function getFeaturedOpportunities(lat: number, lng: number, limit =
   return results.filter((o) => o.status === 'open').slice(0, limit)
 }
 
-export async function getOpportunityById(id: string): Promise<Opportunity | null> {
+/** Fetch a single opportunity by id. Pass `anchor` (e.g. the default search location) to
+ *  also compute a distance badge — omit it when distance isn't meaningful for the caller. */
+export async function getOpportunityById(
+  id: string,
+  anchor?: { lat: number; lng: number }
+): Promise<Opportunity | null> {
   const supabase = getSupabaseClient()
   const { data, error } = await supabase
     .from('opportunities')
     .select(
-      `id, org_id, title, description, photo_url, address, starts_at, schedule_label,
+      `id, org_id, title, description, photo_url, address, lat, lng, starts_at, schedule_label,
        spots_total, spots_remaining, requirements, status,
        organizations ( name, verified ),
        causes ( slug, label )`
@@ -105,7 +111,7 @@ export async function getOpportunityById(id: string): Promise<Opportunity | null
     spotsRemaining: data.spots_remaining,
     requirements: data.requirements,
     status: data.status,
-    distanceKm: 0, // not applicable on a direct detail-page load
+    distanceKm: anchor ? haversineKm(anchor.lat, anchor.lng, data.lat, data.lng) : 0,
   }
 }
 
