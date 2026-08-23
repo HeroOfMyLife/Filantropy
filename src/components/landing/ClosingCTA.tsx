@@ -42,7 +42,7 @@ export default function ClosingCTA() {
             transition={{ duration: 0.5, delay: 0.16 }}
             className="mt-8 rounded-pill bg-primary px-7 py-3.5 text-sm font-bold text-on-primary transition-colors hover:bg-primary-hover"
           >
-            Get started — it's free
+            Get started — it&apos;s free
           </motion.a>
         </div>
       </div>

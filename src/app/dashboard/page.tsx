@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { getProfile } from "@/lib/data/profile";
 import { getImpactStats, getMyApplications, getSavedOpportunities } from "@/lib/data/applications";
+import { getLatestCauseScores, archetypeFromScores } from "@/lib/data/survey";
 import type { ImpactStats } from "@/lib/data/types";
 import AppHeader from "@/components/app/AppHeader";
 
@@ -26,6 +27,7 @@ export default function DashboardPage() {
   const [stats, setStats] = useState<ImpactStats | null>(null);
   const [upcoming, setUpcoming] = useState<UpcomingRow[]>([]);
   const [saved, setSaved] = useState<SavedRow[]>([]);
+  const [archetype, setArchetype] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
@@ -39,16 +41,18 @@ export default function DashboardPage() {
       }
 
       try {
-        const [profile, impact, applications, savedOpportunities] = await Promise.all([
+        const [profile, impact, applications, savedOpportunities, causeScores] = await Promise.all([
           getProfile(user.id),
           getImpactStats(user.id),
           getMyApplications(user.id),
           getSavedOpportunities(user.id),
+          getLatestCauseScores(user.id).catch(() => null),
         ]);
         if (cancelled) return;
 
         setName(profile?.fullName ?? user.email?.split("@")[0] ?? "there");
         setStats(impact);
+        setArchetype(causeScores ? archetypeFromScores(causeScores) : null);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         setUpcoming((applications as any[]).filter((a) => a.status !== "completed") as UpcomingRow[]);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -101,6 +105,26 @@ export default function DashboardPage() {
             <div className="font-display text-lg font-semibold text-text">Welcome back, {name}</div>
             <div className="text-[12.5px] text-text-muted">You&apos;ve made a real difference this month.</div>
           </div>
+        </div>
+
+        <div className="mb-5 flex items-center justify-between rounded-tile bg-surface-tint px-4 py-3">
+          {archetype ? (
+            <>
+              <span className="text-[13px] text-text-secondary">
+                You&apos;re matched as <span className="font-bold text-primary">{archetype}</span>
+              </span>
+              <Link href="/quiz" className="whitespace-nowrap text-[12px] font-bold text-text-secondary hover:text-text">
+                Retake quiz
+              </Link>
+            </>
+          ) : (
+            <>
+              <span className="text-[13px] text-text-secondary">Take the quiz to get matched opportunities</span>
+              <Link href="/quiz" className="whitespace-nowrap text-[12px] font-bold text-primary">
+                Take the quiz →
+              </Link>
+            </>
+          )}
         </div>
 
         <div className="mb-5 grid grid-cols-3 gap-2.5">

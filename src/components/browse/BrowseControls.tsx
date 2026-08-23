@@ -16,6 +16,7 @@ const SORT_OPTIONS: { value: string; label: string }[] = [
   { value: "distance", label: "Closest first" },
   { value: "date", label: "Soonest date" },
   { value: "need", label: "Most spots needed" },
+  { value: "matched", label: "Matched for you" },
 ];
 
 export default function BrowseControls({
