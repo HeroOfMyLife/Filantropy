@@ -16,7 +16,7 @@ No payments, no commission. The name is "philanthropy."
 | Browse & Search (`/browse`) | ✅ Built — search/radius/causes/sort synced to the URL |
 | Opportunity Detail (`/opportunity/[id]`) | ✅ Built — Apply/Save, auth-aware |
 | Dashboard | ✅ Built — stats, Upcoming, Saved, all live data |
-| Matching survey / quiz | ❌ Not started |
+| Matching survey / quiz (`/quiz`) | ✅ Built — feeds Browse's "Matched for you" sort and a dashboard archetype |
 | Organization side ("post an opportunity") | ❌ Not started |
 | Responsive / polish / deploy | ❌ Not started |
 
