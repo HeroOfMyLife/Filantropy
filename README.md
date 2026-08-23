@@ -10,15 +10,17 @@ No payments, no commission. The name is "philanthropy."
 | Piece | Status |
 |---|---|
 | Landing page (animated, scroll-driven) | ✅ Built |
-| Auth (login / signup) | ✅ Built |
-| Supabase schema, RLS, matching function | ✅ Written — **not yet run against a live database** |
+| Auth (login / signup) | ✅ Built — restyled, and now correctly creates a `profiles` row |
+| Supabase schema, RLS, matching function | ✅ Written — **still needs to be run against the live project** (see below) |
 | Typed data-access layer (`src/lib/data/`) | ✅ Built |
-| Browse & Search (`/browse`) | ❌ Not started — the core "find work" screen |
-| Opportunity Detail (`/opportunity/[id]`) | ❌ Not started |
-| Dashboard | ⚠️ Placeholder only, no real data |
+| Browse & Search (`/browse`) | ✅ Built — search/radius/causes/sort synced to the URL |
+| Opportunity Detail (`/opportunity/[id]`) | ✅ Built — Apply/Save, auth-aware |
+| Dashboard | ✅ Built — stats, Upcoming, Saved, all live data |
 | Matching survey / quiz | ❌ Not started |
 | Organization side ("post an opportunity") | ❌ Not started |
 | Responsive / polish / deploy | ❌ Not started |
+
+Everything above is on the `landing-and-app` branch/PR, not yet merged into `main`.
 
 ## Tech stack
 
